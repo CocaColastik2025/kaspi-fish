@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep-night: #03101f;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: #ecfdfa;
+  background-color: var(--deep-night);
+}
+
+/* Фирменная типографика: все заголовки — в дисплейном шрифте */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Лёгкое "зерно" поверх всего — убирает плоский ИИ-глянец */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* Казахский орнамент (қошқар мүйіз) — фирменный разделитель */
+.ornament-divider {
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='20' viewBox='0 0 84 20'%3E%3Cg fill='none' stroke='%2365e6d6' stroke-opacity='0.45' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M4 10a5 5 0 1 0 10 0a3.2 3.2 0 1 1 6.4 0'/%3E%3Cpath d='M80 10a5 5 0 1 1 -10 0a3.2 3.2 0 1 0 -6.4 0'/%3E%3Cpath d='M37 10l5 -4l5 4l-5 4z'/%3E%3Cpath d='M24 10h9'/%3E%3Cpath d='M51 10h9'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 84px 20px;
+}
+
+/* Живые волны Каспия (низ хиро-блока) */
+.waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wave {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 1200px 100%;
+  background-position-x: 0;
+}
+.wave-back {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='150' viewBox='0 0 1200 150' preserveAspectRatio='none'%3E%3Cpath d='M0,70 C200,115 400,25 600,70 C800,115 1000,25 1200,70 L1200,150 L0,150 Z' fill='rgba(22,179,166,0.10)'/%3E%3C/svg%3E");
+  animation: waveMove 28s linear infinite;
+}
+.wave-mid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='150' viewBox='0 0 1200 150' preserveAspectRatio='none'%3E%3Cpath d='M0,85 C250,40 450,125 650,85 C850,45 1050,120 1200,85 L1200,150 L0,150 Z' fill='rgba(52,207,192,0.13)'/%3E%3C/svg%3E");
+  animation: waveMove 19s linear infinite reverse;
+}
+.wave-front {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='150' viewBox='0 0 1200 150' preserveAspectRatio='none'%3E%3Cpath d='M0,100 C180,135 380,70 600,100 C820,130 1020,70 1200,100 L1200,150 L0,150 Z' fill='rgba(101,230,214,0.16)'/%3E%3C/svg%3E");
+  animation: waveMove 13s linear infinite;
+}
+@keyframes waveMove {
+  to {
+    background-position-x: 1200px;
+  }
+}
+
+@layer components {
+  /* Базовая glassmorphism-поверхность (с верхним бликом — объём вместо плоскости) */
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/15;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 8px 32px rgba(3, 16, 31, 0.4);
+  }
+
+  /* Интерактивная стеклянная карточка с фирменной акцент-линией */
+  .glass-card {
+    @apply glass relative rounded-3xl transition-all duration-300 hover:bg-white/15 hover:border-white/25 hover:-translate-y-1.5;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 55%;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #34cfc0, rgba(255, 106, 66, 0.65), transparent);
+    opacity: 0.7;
+  }
+
+  /* Стеклянный инпут */
+  .glass-input {
+    @apply glass rounded-xl px-4 py-3 text-white placeholder-white/40 outline-none focus:border-caspian-300/60 focus:ring-2 focus:ring-caspian-400/30 transition;
+  }
+
+  /* Основная кнопка — коралловый градиент */
+  .btn-coral {
+    @apply bg-coral-gradient text-white font-semibold rounded-xl px-6 py-3 shadow-glow-coral transition-all duration-300 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Вторичная стеклянная кнопка */
+  .btn-glass {
+    @apply glass rounded-xl px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-white/20 active:scale-[0.98];
+  }
+
+  /* Градиентный текст */
+  .text-sea-gradient {
+    @apply bg-gradient-to-r from-caspian-300 via-caspian-400 to-coral-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Тонкий скроллбар в морском стиле */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(52, 207, 192, 0.35);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 207, 192, 0.55);
+}
+
+/* Leaflet поверх tailwind preflight */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.5rem;
+  background: #061730;
+}
+
+/* Тёмные glass-попапы Leaflet под стиль приложения */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(9, 33, 68, 0.92);
+  color: #ecfdfa;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(4, 14, 31, 0.5);
+}
+.leaflet-popup-content {
+  margin: 12px 16px;
+  line-height: 1.5;
+}
+.leaflet-popup-close-button {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(4, 14, 31, 0.7) !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+.leaflet-control-attribution a {
+  color: rgba(52, 207, 192, 0.7) !important;
+}
+
+/* Маркер заведения (divIcon) */
+.est-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  background: rgba(9, 33, 68, 0.9);
+  border: 2px solid rgba(52, 207, 192, 0.6);
+  border-radius: 50% 50% 50% 4px;
+  box-shadow: 0 4px 14px rgba(4, 14, 31, 0.6);
+}
